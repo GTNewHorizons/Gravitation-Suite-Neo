@@ -10,7 +10,6 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
-import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
@@ -216,11 +215,9 @@ public class EntityPlasmaBallMKII extends EntityPlasmaBall {
                             Helpers.teleportEntity(mop.entityHit, targetTpPoint);
                         } else if (GraviSuite.isSimulating()) {
                             player.addChatMessage(
-                                    new ChatComponentText(
-                                            ((MixinEntityPlasmaBall) this).getOwnerEntity().getCommandSenderName()
-                                                    + " ").appendSibling(
-                                                            new ChatComponentTranslation(
-                                                                    "message.relocator.text.messageToTarget")));
+                                    new ChatComponentTranslation(
+                                            "message.relocator.text.triedToTeleportYou",
+                                            ((MixinEntityPlasmaBall) this).getOwnerEntity().getCommandSenderName()));
                             ElectricItem.manager
                                     .discharge(itemstack, dischargeArmorValue, Integer.MAX_VALUE, true, false, false);
                         }

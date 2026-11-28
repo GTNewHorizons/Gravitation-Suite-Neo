@@ -98,21 +98,15 @@ public class QuantumShieldHelper {
             saveShieldMode(itemstack, false);
             ChatUtil.sendToPlayer(
                     player,
-                    new ChatComponentTranslation("message.graviChestPlate.shieldMode")
-                            .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.YELLOW)).appendText(" ")
-                            .appendSibling(
-                                    new ChatComponentTranslation("message.text.disabled")
-                                            .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED))));
+                    new ChatComponentTranslation("message.graviChestPlate.shieldDisabled")
+                            .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.YELLOW)));
             notifyWorldShieldDown(player);
         } else {
             saveShieldMode(itemstack, true);
             ChatUtil.sendToPlayer(
                     player,
-                    new ChatComponentTranslation("message.graviChestPlate.shieldMode")
-                            .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.YELLOW)).appendText(" ")
-                            .appendSibling(
-                                    new ChatComponentTranslation("message.text.enabled")
-                                            .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GREEN))));
+                    new ChatComponentTranslation("message.graviChestPlate.shieldEnabled")
+                            .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.YELLOW)));
             notifyWorldShieldUp(player);
             player.triggerAchievement(Achievements.QSHIELD);
         }
