@@ -6,6 +6,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item.ToolMaterial;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
@@ -73,8 +74,11 @@ public class MixinItemRelocator {
             CallbackInfo ci, TeleportPoint point) {
         ChatUtil.sendToPlayer(
                 player,
-                new ChatComponentTranslation("message.relocator.text.teleportingTo", point.pointName)
-                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GOLD)));
+                new ChatComponentTranslation(
+                        "message.relocator.text.teleportingTo",
+                        new ChatComponentText(point.pointName)
+                                .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GREEN)))
+                                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GOLD)));
     }
 
     // Redirect sendPlayerMessage in onItemRightClick (mode switching).
@@ -205,7 +209,8 @@ public class MixinItemRelocator {
             @Local(argsOnly = true) TeleportPoint tp) {
         ChatUtil.sendToPlayer(
                 player,
-                new ChatComponentTranslation("message.relocator.text.pointAlreadyExists", tp.pointName));
+                new ChatComponentTranslation("message.relocator.text.pointAlreadyExists", tp.pointName)
+                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED)));
     }
 
     @Redirect(
@@ -218,7 +223,10 @@ public class MixinItemRelocator {
             remap = false)
     private static void gravisuiteneo$translatePointAdded(EntityPlayer player, String ignored,
             @Local(argsOnly = true) TeleportPoint tp) {
-        ChatUtil.sendToPlayer(player, new ChatComponentTranslation("message.relocator.text.pointAdded", tp.pointName));
+        ChatUtil.sendToPlayer(
+                player,
+                new ChatComponentTranslation("message.relocator.text.pointAdded", tp.pointName)
+                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GREEN)));
     }
 
     @Redirect(
@@ -246,8 +254,11 @@ public class MixinItemRelocator {
             @Local(argsOnly = true) String pointName) {
         ChatUtil.sendToPlayer(
                 player,
-                new ChatComponentTranslation("message.relocator.text.defaultPointSetTo", pointName)
-                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GREEN)));
+                new ChatComponentTranslation(
+                        "message.relocator.text.defaultPointSetTo",
+                        new ChatComponentText(pointName)
+                                .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.WHITE)))
+                                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GREEN)));
     }
 
     @Redirect(
