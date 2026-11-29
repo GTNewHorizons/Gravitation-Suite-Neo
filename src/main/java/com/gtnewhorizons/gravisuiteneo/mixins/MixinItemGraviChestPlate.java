@@ -147,9 +147,8 @@ public class MixinItemGraviChestPlate implements IHazardProtector {
     private static void gravisuiteneo$translateGravityEngineDisabled(EntityPlayer player, String ignored) {
         ChatUtil.sendToPlayer(
                 player,
-                new ChatComponentTranslation("message.graviChestPlate.gravitationEngine")
-                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED)).appendText(" ")
-                        .appendSibling(new ChatComponentTranslation("message.text.disabled")));
+                new ChatComponentTranslation("message.graviChestPlate.engineDisabled")
+                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED)));
     }
 
     @Redirect(
@@ -163,9 +162,8 @@ public class MixinItemGraviChestPlate implements IHazardProtector {
     private static void gravisuiteneo$translateGravityEngineEnabled(EntityPlayer player, String ignored) {
         ChatUtil.sendToPlayer(
                 player,
-                new ChatComponentTranslation("message.graviChestPlate.gravitationEngine")
-                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GREEN)).appendText(" ")
-                        .appendSibling(new ChatComponentTranslation("message.text.enabled")));
+                new ChatComponentTranslation("message.graviChestPlate.engineEnabled")
+                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GREEN)));
     }
 
     @Redirect(
@@ -196,9 +194,8 @@ public class MixinItemGraviChestPlate implements IHazardProtector {
     private static void gravisuiteneo$translateLevitationModeDisabled(EntityPlayer player, String ignored) {
         ChatUtil.sendToPlayer(
                 player,
-                new ChatComponentTranslation("message.graviChestPlate.levitationMode")
-                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED)).appendText(" ")
-                        .appendSibling(new ChatComponentTranslation("message.text.disabled")));
+                new ChatComponentTranslation("message.graviChestPlate.levitationModeDisabled")
+                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED)));
     }
 
     @Redirect(
@@ -212,9 +209,8 @@ public class MixinItemGraviChestPlate implements IHazardProtector {
     private static void gravisuiteneo$translateLevitationModeEnabled(EntityPlayer player, String ignored) {
         ChatUtil.sendToPlayer(
                 player,
-                new ChatComponentTranslation("message.graviChestPlate.levitationMode")
-                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GREEN)).appendText(" ")
-                        .appendSibling(new ChatComponentTranslation("message.text.enabled")));
+                new ChatComponentTranslation("message.graviChestPlate.levitationModeEnabled")
+                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GREEN)));
     }
 
     // NO-OP Helpers.formatMessage() calls — strings are discarded because every sendPlayerMessage

@@ -58,9 +58,8 @@ public class MixinItemAdvancedJetPack {
     private static void gravisuiteneo$translateJetpackEngineDisabled(EntityPlayer player, String ignored) {
         ChatUtil.sendToPlayer(
                 player,
-                new ChatComponentTranslation("message.advElJetpack.jetpackEngine")
-                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED)).appendText(" ")
-                        .appendSibling(new ChatComponentTranslation("message.text.disabled")));
+                new ChatComponentTranslation("message.advElJetpack.jetpackEngineDisabled")
+                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED)));
     }
 
     @Redirect(
@@ -74,9 +73,8 @@ public class MixinItemAdvancedJetPack {
     private static void gravisuiteneo$translateJetpackEngineEnabled(EntityPlayer player, String ignored) {
         ChatUtil.sendToPlayer(
                 player,
-                new ChatComponentTranslation("message.advElJetpack.jetpackEngine")
-                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GREEN)).appendText(" ")
-                        .appendSibling(new ChatComponentTranslation("message.text.enabled")));
+                new ChatComponentTranslation("message.advElJetpack.jetpackEngineEnabled")
+                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GREEN)));
     }
 
     // Redirect GraviSuite's sendPlayerMessage calls in switchWorkMode (hover mode toggle).
@@ -92,9 +90,8 @@ public class MixinItemAdvancedJetPack {
     private static void gravisuiteneo$translateHoverModeDisabled(EntityPlayer player, String ignored) {
         ChatUtil.sendToPlayer(
                 player,
-                new ChatComponentTranslation("message.advElJetpack.hoverMode")
-                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED)).appendText(" ")
-                        .appendSibling(new ChatComponentTranslation("message.text.disabled")));
+                new ChatComponentTranslation("message.advElJetpack.hoverModeDisabled")
+                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED)));
     }
 
     @Redirect(
@@ -108,9 +105,8 @@ public class MixinItemAdvancedJetPack {
     private static void gravisuiteneo$translateHoverModeEnabled(EntityPlayer player, String ignored) {
         ChatUtil.sendToPlayer(
                 player,
-                new ChatComponentTranslation("message.advElJetpack.hoverMode")
-                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GREEN)).appendText(" ")
-                        .appendSibling(new ChatComponentTranslation("message.text.enabled")));
+                new ChatComponentTranslation("message.advElJetpack.hoverModeEnabled")
+                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GREEN)));
     }
 
     // NO-OP Helpers.formatMessage() calls in switchFlyState and switchWorkMode.

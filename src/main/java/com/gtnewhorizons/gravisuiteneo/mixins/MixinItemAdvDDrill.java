@@ -187,9 +187,8 @@ public abstract class MixinItemAdvDDrill extends ItemTool {
         }
         ChatUtil.sendToPlayer(
                 player,
-                new ChatComponentTranslation("message.text.mode")
-                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GREEN)).appendText(": ")
-                        .appendSibling(modeMsg));
+                new ChatComponentTranslation("message.modeSwitched", modeMsg)
+                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GREEN)));
 
         return itemStackIn;
     }

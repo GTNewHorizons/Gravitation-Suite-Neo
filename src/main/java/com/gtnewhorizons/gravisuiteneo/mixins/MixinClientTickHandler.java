@@ -209,8 +209,8 @@ public class MixinClientTickHandler {
             if (ItemGraviChestPlate.readFlyStatus(item)) {
                 if (ItemGraviChestPlate.readWorkMode(item)) {
                     String mode = I18n.format(KEY_LEVITATION_MODE);
-                    levitationModeStatus = "(" + mode + ")";
-                    levitationColorStatus = "\u00A7e(" + mode + ")";
+                    levitationModeStatus = " (" + mode + ")";
+                    levitationColorStatus = "\u00A7e" + levitationModeStatus;
                 }
                 gravisuiteneo$statusText = "\u00A7a" + I18n.format(KEY_GRAVITATION_ENGINE)
                         + " "
@@ -238,8 +238,8 @@ public class MixinClientTickHandler {
             energy = charge / (float) ((IElectricItem) it).getMaxCharge(item) * 100.0F;
             if (ItemAdvancedJetPack.readWorkMode(item)) {
                 String mode = I18n.format(KEY_HOVER_MODE);
-                hoverModeStatus = "(" + mode + ")";
-                hoverModeColorStatus = "\u00A7e(" + mode + ")";
+                hoverModeStatus = " (" + mode + ")";
+                hoverModeColorStatus = "\u00A7e" + hoverModeStatus;
             }
             if (ItemAdvancedJetPack.readFlyStatus(item)) {
                 gravisuiteneo$statusText = "\u00A7a" + I18n.format(KEY_JETPACK_ENGINE)
