@@ -67,9 +67,8 @@ public class MixinItemAdvancedLappack implements IItemCharger {
     private void gravisuiteneo$translatePowerSupplyDisabled(EntityPlayer player, String ignored) {
         ChatUtil.sendToPlayer(
                 player,
-                new ChatComponentTranslation("message.text.powerSupply")
-                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED)).appendText(" ")
-                        .appendSibling(new ChatComponentTranslation("message.text.disabled")));
+                new ChatComponentTranslation("message.advLappack.powerSupplyDisabled")
+                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED)));
     }
 
     @Redirect(
@@ -82,9 +81,8 @@ public class MixinItemAdvancedLappack implements IItemCharger {
     private void gravisuiteneo$translatePowerSupplyEnabled(EntityPlayer player, String ignored) {
         ChatUtil.sendToPlayer(
                 player,
-                new ChatComponentTranslation("message.text.powerSupply")
-                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GREEN)).appendText(" ")
-                        .appendSibling(new ChatComponentTranslation("message.text.enabled")));
+                new ChatComponentTranslation("message.advLappack.powerSupplyEnabled")
+                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GREEN)));
     }
 
     @Redirect(
