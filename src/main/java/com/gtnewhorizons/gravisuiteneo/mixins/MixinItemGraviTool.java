@@ -27,8 +27,11 @@ public class MixinItemGraviTool {
     private void gravisuiteneo$translateHoeActivated(EntityPlayer player, String ignored) {
         ChatUtil.sendToPlayer(
                 player,
-                new ChatComponentTranslation("message.graviTool.hoeActivated")
-                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.DARK_GREEN)));
+                new ChatComponentTranslation(
+                        "message.graviTool.hoeActivated",
+                        new ChatComponentTranslation("message.graviTool.active")
+                                .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GREEN)))
+                                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.DARK_GREEN)));
     }
 
     @Redirect(
@@ -41,8 +44,11 @@ public class MixinItemGraviTool {
     private void gravisuiteneo$translateTreeTapActivated(EntityPlayer player, String ignored) {
         ChatUtil.sendToPlayer(
                 player,
-                new ChatComponentTranslation("message.graviTool.treeTapActivated")
-                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GOLD)));
+                new ChatComponentTranslation(
+                        "message.graviTool.treeTapActivated",
+                        new ChatComponentTranslation("message.graviTool.active")
+                                .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GREEN)))
+                                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GOLD)));
     }
 
     @Redirect(
@@ -55,8 +61,11 @@ public class MixinItemGraviTool {
     private void gravisuiteneo$translateWrenchActivated(EntityPlayer player, String ignored) {
         ChatUtil.sendToPlayer(
                 player,
-                new ChatComponentTranslation("message.graviTool.wrenchActivated")
-                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.AQUA)));
+                new ChatComponentTranslation(
+                        "message.graviTool.wrenchActivated",
+                        new ChatComponentTranslation("message.graviTool.active")
+                                .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GREEN)))
+                                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.AQUA)));
     }
 
     @Redirect(
@@ -69,8 +78,11 @@ public class MixinItemGraviTool {
     private void gravisuiteneo$translateScrewdriverActivated(EntityPlayer player, String ignored) {
         ChatUtil.sendToPlayer(
                 player,
-                new ChatComponentTranslation("message.graviTool.screwdriverActivated")
-                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.LIGHT_PURPLE)));
+                new ChatComponentTranslation(
+                        "message.graviTool.screwdriverActivated",
+                        new ChatComponentTranslation("message.graviTool.active")
+                                .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GREEN)))
+                                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.LIGHT_PURPLE)));
     }
 
     @Redirect(
