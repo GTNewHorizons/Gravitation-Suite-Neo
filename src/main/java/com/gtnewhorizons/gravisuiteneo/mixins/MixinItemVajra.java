@@ -44,9 +44,8 @@ public class MixinItemVajra {
     private void gravisuiteneo$translateSilkTouchModeDisabled(EntityPlayer player, String ignored) {
         ChatUtil.sendToPlayer(
                 player,
-                new ChatComponentTranslation("message.vajra.silkTouchMode")
-                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED)).appendText(": ")
-                        .appendSibling(new ChatComponentTranslation("message.text.disabled")));
+                new ChatComponentTranslation("message.vajra.silkTouchModeDisabled")
+                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.RED)));
     }
 
     @Redirect(
@@ -59,9 +58,8 @@ public class MixinItemVajra {
     private void gravisuiteneo$translateSilkTouchModeEnabled(EntityPlayer player, String ignored) {
         ChatUtil.sendToPlayer(
                 player,
-                new ChatComponentTranslation("message.vajra.silkTouchMode")
-                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GREEN)).appendText(": ")
-                        .appendSibling(new ChatComponentTranslation("message.text.enabled")));
+                new ChatComponentTranslation("message.vajra.silkTouchModeEnabled")
+                        .setChatStyle(new ChatStyle().setColor(EnumChatFormatting.GREEN)));
     }
 
     @Redirect(
