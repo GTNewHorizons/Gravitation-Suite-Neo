@@ -4,6 +4,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 
 import org.spongepowered.asm.lib.Opcodes;
@@ -13,9 +14,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import com.gtnewhorizons.gravisuiteneo.util.GraviChestSyncHelper;
 import com.gtnewhorizons.gravisuiteneo.util.QuantumShieldHelper;
 
 import gravisuite.GraviSuite;
+import gravisuite.ItemGraviChestPlate;
 import gravisuite.keyboard.Keyboard;
 
 @Mixin(Keyboard.class)
@@ -61,6 +64,39 @@ public class MixinKeyboard {
         if (itemstack != null && itemstack.getItem() == GraviSuite.graviChestPlate && Keyboard.isSneakKeyDown(player)) {
             QuantumShieldHelper.switchShieldMode(player, itemstack);
         }
+    }
+
+    @Inject(at = @At("HEAD"), cancellable = true, method = "processKeyPressed", remap = false)
+    private void gravisuiteneo$validateUndressPacket(EntityPlayer player, int keyPressed, CallbackInfo ci) {
+        if (keyPressed != 3 || player == null || player.worldObj == null || player.worldObj.isRemote) {
+            return;
+        }
+        ItemStack chest = player.inventory.armorInventory[2];
+        if (chest != null && chest.getItem() == GraviSuite.graviChestPlate
+                && ItemGraviChestPlate.readFlyStatus(chest)) {
+            // Stale client undress packet (e.g. during dimension change or inventory reload) while an active
+            // GraviChestPlate is still equipped on the server: resync state instead of stripping flight.
+            if (player instanceof EntityPlayerMP) {
+                EntityPlayerMP mp = (EntityPlayerMP) player;
+                if (!mp.capabilities.allowFlying) {
+                    mp.capabilities.allowFlying = true;
+                }
+                mp.sendPlayerAbilities();
+                GraviChestSyncHelper.syncChestplateSlot(mp, chest);
+            }
+            ci.cancel();
+            return;
+        }
+        if (!player.capabilities.isCreativeMode) {
+            player.capabilities.allowFlying = false;
+            player.capabilities.isFlying = false;
+            if (player instanceof EntityPlayerMP) {
+                ((EntityPlayerMP) player).sendPlayerAbilities();
+            }
+        }
+        GraviSuite.proxy.SetFlyActiveByMod(player, false);
+        GraviSuite.proxy.SetLastUndressed(player, true);
+        ci.cancel();
     }
 
     @Inject(at = @At("TAIL"), method = "processKeyPressed", remap = false)

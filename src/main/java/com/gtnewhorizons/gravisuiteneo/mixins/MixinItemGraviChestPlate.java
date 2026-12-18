@@ -3,6 +3,8 @@ package com.gtnewhorizons.gravisuiteneo.mixins;
 import java.util.List;
 
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.entity.player.PlayerCapabilities;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
 import net.minecraft.util.ChatComponentTranslation;
@@ -18,15 +20,18 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.gtnewhorizons.gravisuiteneo.common.Properties;
 import com.gtnewhorizons.gravisuiteneo.util.ChatUtil;
+import com.gtnewhorizons.gravisuiteneo.util.GraviChestSyncHelper;
 import com.gtnewhorizons.gravisuiteneo.util.QuantumShieldHelper;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 
 import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import gravisuite.GraviSuite;
 import gravisuite.ItemGraviChestPlate;
 import gregtech.api.hazards.Hazard;
 import gregtech.api.hazards.IHazardProtector;
@@ -274,6 +279,78 @@ public class MixinItemGraviChestPlate implements IHazardProtector {
             return 0;
         }
         return ItemGraviChestPlate.switchFlyState(player, itemstack);
+    }
+
+    // Sync capabilities to the client whenever onArmorTick flips flight abilities on the server
+    // (e.g. after dimension transfer, levitation auto-hover engagement, or disabling flight).
+    @Redirect(
+            at = @At(
+                    opcode = Opcodes.PUTFIELD,
+                    ordinal = 0,
+                    remap = true,
+                    target = "Lnet/minecraft/entity/player/PlayerCapabilities;allowFlying:Z",
+                    value = "FIELD"),
+            method = "onArmorTick",
+            remap = false)
+    private void gravisuiteneo$syncAbilitiesOnEnable(PlayerCapabilities capabilities, boolean value, World worldObj,
+            EntityPlayer player) {
+        capabilities.allowFlying = value;
+        if (!player.onGround) {
+            capabilities.isFlying = true;
+        }
+        if (!worldObj.isRemote && player instanceof EntityPlayerMP) {
+            ((EntityPlayerMP) player).sendPlayerAbilities();
+        }
+    }
+
+    @Inject(
+            at = { @At(
+                    opcode = Opcodes.PUTFIELD,
+                    ordinal = 1,
+                    remap = true,
+                    shift = At.Shift.AFTER,
+                    target = "Lnet/minecraft/entity/player/PlayerCapabilities;isFlying:Z",
+                    value = "FIELD"),
+                    @At(
+                            opcode = Opcodes.PUTFIELD,
+                            ordinal = 2,
+                            remap = true,
+                            shift = At.Shift.AFTER,
+                            target = "Lnet/minecraft/entity/player/PlayerCapabilities;isFlying:Z",
+                            value = "FIELD") },
+            method = "onArmorTick",
+            remap = false)
+    private void gravisuiteneo$syncAbilitiesOnStateChange(World worldObj, EntityPlayer player, ItemStack itemStack,
+            CallbackInfo ci) {
+        if (!worldObj.isRemote && player instanceof EntityPlayerMP) {
+            ((EntityPlayerMP) player).sendPlayerAbilities();
+        }
+    }
+
+    @Inject(at = @At("TAIL"), method = "switchFlyState", remap = false)
+    private static void gravisuiteneo$syncFlyState(EntityPlayer player, ItemStack itemstack,
+            CallbackInfoReturnable<Integer> cir) {
+        if (player == null || player.worldObj == null || player.worldObj.isRemote) {
+            return;
+        }
+        boolean flyActive = ItemGraviChestPlate.readFlyStatus(itemstack);
+        if (flyActive && player.onGround) {
+            player.capabilities.isFlying = false;
+        }
+        GraviSuite.proxy.SetFlyActiveByMod(player, flyActive);
+        if (player instanceof EntityPlayerMP) {
+            EntityPlayerMP mp = (EntityPlayerMP) player;
+            mp.sendPlayerAbilities();
+            GraviChestSyncHelper.syncChestplateSlot(mp, itemstack);
+        }
+    }
+
+    @Inject(at = @At("TAIL"), method = "switchWorkMode", remap = false)
+    private static void gravisuiteneo$syncWorkMode(EntityPlayer player, ItemStack itemstack,
+            CallbackInfoReturnable<Integer> cir) {
+        if (player instanceof EntityPlayerMP && player.worldObj != null && !player.worldObj.isRemote) {
+            GraviChestSyncHelper.syncChestplateSlot((EntityPlayerMP) player, itemstack);
+        }
     }
 
     @Override
